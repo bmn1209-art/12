@@ -1,0 +1,56 @@
+<div style="padding: 1rem 0;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 1.5rem;">
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+    <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 4px;">총 소재</p>
+    <p style="font-size: 24px; font-weight: 500; margin: 0;">33건</p>
+  </div>
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+    <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 4px;">총 출고수량</p>
+    <p style="font-size: 24px; font-weight: 500; margin: 0;">62개</p>
+  </div>
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+    <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 4px;">브랜드</p>
+    <p style="font-size: 24px; font-weight: 500; margin: 0;">3개</p>
+  </div>
+  <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem;">
+    <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 4px;">담당자</p>
+    <p style="font-size: 24px; font-weight: 500; margin: 0;">6명</p>
+  </div>
+</div>
+
+<p style="font-size: 14px; color: var(--color-text-secondary); margin: 0 0 8px;">브랜드별 · 유형별 출고수량 (개)</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; font-size: 12px; color: var(--color-text-secondary);">
+  <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #534AB7;"></span>AI</span>
+  <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #1D9E75;"></span>정보형</span>
+  <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #378ADD;"></span>스토리형</span>
+  <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #BA7517;"></span>기획물</span>
+  <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #D85A30;"></span>범퍼형</span>
+</div>
+<div style="position: relative; width: 100%; height: 240px;">
+  <canvas id="brandChart" role="img" aria-label="브랜드별 유형별 출고수량 누적 막대그래프. 안티칼알파 21개, 알파에이징핏 21개, 림데이 20개.">안티칼알파 21개, 알파에이징핏 21개, 림데이 20개.</canvas>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('brandChart'), {
+  type: 'bar',
+  data: {
+    labels: ['안티칼알파','알파에이징핏','림데이'],
+    datasets: [
+      { label: 'AI', data: [9,13,2], backgroundColor: '#534AB7' },
+      { label: '정보형', data: [7,8,6], backgroundColor: '#1D9E75' },
+      { label: '스토리형', data: [4,0,6], backgroundColor: '#378ADD' },
+      { label: '기획물', data: [0,0,4], backgroundColor: '#BA7517' },
+      { label: '범퍼형', data: [1,0,2], backgroundColor: '#D85A30' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { stacked: true, grid: { display: false } },
+      y: { stacked: true, beginAtZero: true, ticks: { stepSize: 5 } }
+    }
+  }
+});
+</script>
